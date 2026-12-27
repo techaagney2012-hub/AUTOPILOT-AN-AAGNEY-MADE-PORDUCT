@@ -1,4 +1,4 @@
-// Opt-in. Does Opensky do what somebody asked for? It gives the AI connected
+// Opt-in. Does Autopilot do what somebody asked for? It gives the AI connected
 // through Codex a task in a small stand-in app and checks what happened there.
 // The app lives in a hidden window. Nothing reads or controls the real desktop,
 // and only pictures of the stand-in and the requests in this folder are sent.
@@ -15,7 +15,7 @@ const { upToNextLook } = require("../app/controls/guard");
 const { jpeg, compositorDetail } = require("../app/controls/detail");
 const { apps, tasks, style } = require("./understanding-apps");
 
-const profile = mkdtempSync(join(tmpdir(), "opensky-understanding-"));
+const profile = mkdtempSync(join(tmpdir(), "autopilot-understanding-"));
 app.setPath("userData", profile);
 app.dock?.hide();
 app.commandLine.appendSwitch("force-device-scale-factor", "1");
@@ -23,8 +23,8 @@ const [width, height] = [1440, 900];
 // The private AI on this computer instead of ChatGPT. It downloads the model
 // once, into a folder that you choose.
 const [programs, folder] = [
-  process.env.OPENSKY_LLAMA,
-  process.env.OPENSKY_MODELS,
+  process.env.AUTOPILOT_LLAMA,
+  process.env.AUTOPILOT_MODELS,
 ];
 const device = programs && new OnDevice({ programs, folder });
 const deadline = 90000;
@@ -131,10 +131,10 @@ async function attempt(win, task) {
   const started = performance.now();
   const client = new (device ? LocalVision : Subscription)(null, {
     provider: device ? "here" : "chatgpt",
-    model: device ? model.id : process.env.OPENSKY_MODEL,
+    model: device ? model.id : process.env.AUTOPILOT_MODEL,
     server: () => device.start(),
     language: "auto",
-    preferences: process.env.OPENSKY_PREFERENCES || "",
+    preferences: process.env.AUTOPILOT_PREFERENCES || "",
     arm() {},
     status() {},
     cancel: () => epoch++,
@@ -210,7 +210,7 @@ async function attempt(win, task) {
     model: run.model,
     ...(error ? { error } : {}),
     ...(declared ? {} : { missing: task.effect }),
-    ...(process.env.OPENSKY_SHOW
+    ...(process.env.AUTOPILOT_SHOW
       ? { answer, did: run.steps.map(brief), state }
       : {}),
   };
@@ -228,7 +228,7 @@ async function main() {
   );
   if (!chosen.length) throw Error("Choose from " + tasks.map((t) => t.id));
   if (device) {
-    if (!folder) throw Error("Choose a folder for the model: OPENSKY_MODELS");
+    if (!folder) throw Error("Choose a folder for the model: AUTOPILOT_MODELS");
     await device.download();
     await device.start();
   }

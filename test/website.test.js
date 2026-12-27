@@ -27,7 +27,7 @@ test("every link inside the website leads somewhere", () => {
 
 test("the website offers the current version for each system", () => {
   const downloads = links.filter((link) => link.includes("/download/"));
-  const base = `https://github.com/saadkamal/opensky/releases/download/v${version}/Opensky-${version}-`;
+  const base = `https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/releases/download/v${version}/Autopilot-${version}-`;
   assert.deepEqual(
     downloads,
     ["mac-arm64.dmg", "win-x64-Setup.exe", "linux-x64.AppImage"].map(

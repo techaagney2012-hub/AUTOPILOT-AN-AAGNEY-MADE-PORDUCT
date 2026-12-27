@@ -11,21 +11,21 @@ const { translate } = require("../app/i18n");
 test("browser commands keep the older app launcher and unrelated requests intact", () => {
   for (const phrase of [
     "open browser",
-    "OpenSky, open browser!",
+    "Autopilot, open browser!",
     "Open browser app",
     "open browser, please",
     "open my browser",
     "open browser！",
     "Browser öffnen",
     "Browser öffnen.",
-    "OpenSky, Browser öffnen!",
+    "Autopilot, Browser öffnen!",
     "find Browser in the menu",
     "type browser type Search = hi",
   ])
     assert.equal(browserCommand(phrase), undefined);
   assert.deepEqual(
     browserCommand(
-      "OpenSky, please open browser https://EXAMPLE.org/News?q=City",
+      "Autopilot, please open browser https://EXAMPLE.org/News?q=City",
     ),
     { action: "open", url: "https://example.org/News?q=City" },
   );
@@ -44,7 +44,7 @@ test("browser commands keep the older app launcher and unrelated requests intact
     "close browser, please!",
     "close browser。",
     "close browser .",
-    "Hey Opensky. Please close browser.",
+    "Hey Autopilot. Please close browser.",
   ])
     assert.deepEqual(browserCommand(phrase), { action: "close" }, phrase);
 });
@@ -94,7 +94,7 @@ test("a scope is explicit and never changes the meaning of an old label or typed
     action: "click",
     name: "Sign in now",
   });
-  assert.deepEqual(browserCommand("Opensky, browser in May > click Edit"), {
+  assert.deepEqual(browserCommand("Autopilot, browser in May > click Edit"), {
     action: "click",
     name: "Edit",
     scope: "May",

@@ -91,7 +91,7 @@ function loadMenu(electron, platform) {
   )(
     (name) => (name === "electron" ? electron : load(name)),
     module,
-    { platform, execPath: "Opensky.exe" },
+    { platform, execPath: "Autopilot.exe" },
     path.dirname(file),
   );
   return module.exports;
@@ -285,7 +285,7 @@ test("the menu of a hidden Windows icon opens where it was clicked", () => {
   assert.equal(open().x, 587);
 });
 
-test("a click on the icon does what “Ask Opensky” does", () => {
+test("a click on the icon does what “Ask Autopilot” does", () => {
   for (const platform of ["win32", "linux"]) {
     const trays = [];
     const windows = [];
@@ -406,7 +406,7 @@ test("a Mac started as an accessory gets the full app icon and a working Dock me
   assert.ok(presence.tray);
 });
 
-test("the hidden window behind the Windows taskbar button lets Opensky quit", () => {
+test("the hidden window behind the Windows taskbar button lets Autopilot quit", () => {
   const app = new EventEmitter();
   const windows = [];
   const electron = {

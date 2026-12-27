@@ -1,20 +1,20 @@
 [← Tillar](README.md) · O‘zbek · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://techaagney2012-hub.github.io/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/"><img src="../social.png" width="600" alt="Autopilot"></a>
 </p>
 
-# Opensky — OpenAI Skydive uchun eng yaxshi ochiq kodli muqobil
+# Autopilot — OpenAI Skydive uchun eng yaxshi ochiq kodli muqobil
 
-**Opensky — macOS, Windows va Linux uchun bepul sun’iy intellekt yordamchisi.** Ovoz yoki matn orqali undan ilovalarni ochish, turli oynalarda tugmalarni bosish va matn kiritishni so‘rang. [ChatGPT](#connections)’dan Codex orqali foydalaning yoki [Gemini Live](#connections)’ni tanlang. Internetsiz ishlash uchun [Ollama](#local) va [Whisper](#local)’dan foydalaning.
+**Autopilot — macOS, Windows va Linux uchun bepul sun’iy intellekt yordamchisi.** Ovoz yoki matn orqali undan ilovalarni ochish, turli oynalarda tugmalarni bosish va matn kiritishni so‘rang. [ChatGPT](#connections)’dan Codex orqali foydalaning yoki [Gemini Live](#connections)’ni tanlang. Internetsiz ishlash uchun [Ollama](#local) va [Whisper](#local)’dan foydalaning.
 
-**[Yuklab olish](#download)** · [Ovoz bilan xarid qilish · 33 s](https://saadkamal.github.io/opensky/#demo) · [Tez boshlash](#quick-start) · [Opensky va OpenAI Skydive taqqoslanishi](#compare)
+**[Yuklab olish](#download)** · [Ovoz bilan xarid qilish · 33 s](https://techaagney2012-hub.github.io/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/#demo) · [Tez boshlash](#quick-start) · [Autopilot va OpenAI Skydive taqqoslanishi](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Ovoz bilan xarid qilish · 33 s"></a>
+  <a href="https://techaagney2012-hub.github.io/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/#demo"><img src="../demo/autopilot.gif" width="640" alt="Ovoz bilan xarid qilish · 33 s"></a>
 </p>
 
-**“Sharhlarni ko‘rsata olasanmi?”** Opensky pushti kamera sahifasidagi yagona sharh oq model haqida ekanini payqaydi.
+**“Sharhlarni ko‘rsata olasanmi?”** Autopilot pushti kamera sahifasidagi yagona sharh oq model haqida ekanini payqaydi.
 
 [Ulanish va model tanlash](#connections) · [Mahalliy ishga tushirish](#local) · [Javob tezligi](#latency) · [Xarajat](#costs) · [Manba kodidan yig‘ish](#build-from-source)
 
@@ -22,15 +22,15 @@
 
 ## Yuklab olish
 
-[Opensky 0.9.18](https://github.com/saadkamal/opensky/releases/tag/v0.9.18) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.18/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Autopilot 0.9.18](https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/releases/tag/v0.9.18) · [SHA-256](https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/releases/download/v0.9.18/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
-Yangilanishlarni tizim panelidan yoki **Settings → More → Updates** bo‘limidan qidiring. Opensky kuniga bir marta GitHub’dan yangi versiyalarni oladi va uni yopganingizda o‘rnatadi. `tar.gz` arxivini o‘zingiz yangilaysiz.
+Yangilanishlarni tizim panelidan yoki **Settings → More → Updates** bo‘limidan qidiring. Autopilot kuniga bir marta GitHub’dan yangi versiyalarni oladi va uni yopganingizda o‘rnatadi. `tar.gz` arxivini o‘zingiz yangilaysiz.
 
 | OS | Yuklab olish | O‘rnatish |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.9.18 | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.9.18/Opensky-0.9.18-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.18/Opensky-0.9.18-mac-arm64.zip) | DMG faylini ochib, Opensky’ni **Applications** jildiga torting. |
-| Windows · x64 · 0.9.18 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.9.18/Opensky-0.9.18-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.18/Opensky-0.9.18-win-x64.zip) | O‘rnatkichni ishga tushiring. ZIP arxivini to‘liq ochib, `Opensky.exe` faylini ishga tushiring. |
-| Linux · x64 · 0.9.18 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.18/Opensky-0.9.18-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.18/Opensky-0.9.18-linux-x64.tar.gz) | AppImage uchun `chmod +x Opensky-0.9.18-linux-x64.AppImage && ./Opensky-0.9.18-linux-x64.AppImage`. **tar.gz** · [Ish stoli vositalarini](../linux.md) o‘rnating, arxivni oching va `./opensky` buyrug‘ini bajaring. |
+| macOS · Apple Silicon · 0.9.18 | [DMG](https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/releases/download/v0.9.18/Autopilot-0.9.18-mac-arm64.dmg) · [ZIP](https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/releases/download/v0.9.18/Autopilot-0.9.18-mac-arm64.zip) | DMG faylini ochib, Autopilot’ni **Applications** jildiga torting. |
+| Windows · x64 · 0.9.18 | [Setup EXE](https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/releases/download/v0.9.18/Autopilot-0.9.18-win-x64-Setup.exe) · [ZIP](https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/releases/download/v0.9.18/Autopilot-0.9.18-win-x64.zip) | O‘rnatkichni ishga tushiring. ZIP arxivini to‘liq ochib, `Autopilot.exe` faylini ishga tushiring. |
+| Linux · x64 · 0.9.18 | [AppImage](https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/releases/download/v0.9.18/Autopilot-0.9.18-linux-x64.AppImage) · [tar.gz](https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/releases/download/v0.9.18/Autopilot-0.9.18-linux-x64.tar.gz) | AppImage uchun `chmod +x Autopilot-0.9.18-linux-x64.AppImage && ./Autopilot-0.9.18-linux-x64.AppImage`. **tar.gz** · [Ish stoli vositalarini](../linux.md) o‘rnating, arxivni oching va `./autopilot` buyrug‘ini bajaring. |
 
 Mac va Windows yuklamalari raqamli imzolangan. Apple Mac ilovasi va disk tasvirini notarial tekshiruvdan o‘tkazgan. Omarchy / Hyprland ishlatganda faqat bitta ekranni faol qoldiring. X11 uchun `xdotool` ishlatiladi.
 
@@ -38,30 +38,30 @@ Mac va Windows yuklamalari raqamli imzolangan. Apple Mac ilovasi va disk tasviri
 
 ## Ovoz bilan xarid qilish
 
-Opensky’dan JB Hi-Fi saytida pushti Instax Mini 13 kamerani topishni, sharhlarni ochishni va uni savatga qo‘shishni so‘radim. Seans shu yerda tugadi. Subtitrli video 33 soniya. ChatGPT va GPT-6.3 Astra **Fast** bilan Linux’dagi seans 73 soniya davom etgan. Videoda tanaffuslarni qisqartirdim, sun’iy ovoz va musiqa qo‘shdim. [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
+Autopilot’dan JB Hi-Fi saytida pushti Instax Mini 13 kamerani topishni, sharhlarni ochishni va uni savatga qo‘shishni so‘radim. Seans shu yerda tugadi. Subtitrli video 33 soniya. ChatGPT va GPT-6.3 Astra **Fast** bilan Linux’dagi seans 73 soniya davom etgan. Videoda tanaffuslarni qisqartirdim, sun’iy ovoz va musiqa qo‘shdim. [MP4](https://techaagney2012-hub.github.io/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/demo/shopping.mp4)
 
-[![Ovoz bilan xarid qilish](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Ovoz bilan xarid qilish](../demo/shopping-preview.jpg)](https://techaagney2012-hub.github.io/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/#demo)
 
-[![Ish stoli namoyishi · 3 daqiqa 40 soniya · 2048 → LibreOffice → Excalidraw → fon rasmi](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Ish stoli namoyishi · 3 daqiqa 40 soniya · 2048 → LibreOffice → Excalidraw → fon rasmi](../demo/stargazing-preview.jpg)](https://techaagney2012-hub.github.io/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/#stargazing)
 
-[Ish stoli namoyishi · 3 daqiqa 40 soniya · 2048 → LibreOffice → Excalidraw → fon rasmi](https://saadkamal.github.io/opensky/#stargazing)
+[Ish stoli namoyishi · 3 daqiqa 40 soniya · 2048 → LibreOffice → Excalidraw → fon rasmi](https://techaagney2012-hub.github.io/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/#stargazing)
 
 <a id="quick-start"></a>
 
 ## Tez boshlash
 
-1. Opensky’ni oching va sozlashga amal qiling. U mikrofonni sinaydi, AI tanlashga yordam beradi va kerakli ruxsatni so‘raydi.
+1. Autopilot’ni oching va sozlashga amal qiling. U mikrofonni sinaydi, AI tanlashga yordam beradi va kerakli ruxsatni so‘raydi.
 2. Hisobingiz yo‘qmi? **Decide later** ni tanlang va sozlashni tugating. Keyin panelga `label Salom` deb yozing va <kbd>Enter</kbd>’ni bosing. Yorliq qisqa vaqt ko‘rinadi. [`open downloads`](../commands.md) yuklamalar jildini ochadi.
-3. Opensky biror narsani yuborish, sotib olish, o‘chirish, ko‘chirish yoki yozib olishdan oldin so‘raydi. **Allow** ni bosing yoki ayting. To‘lash yoki o‘chirish uchun sichqonchani yoki tugmalarni bosish kerak.
+3. Autopilot biror narsani yuborish, sotib olish, o‘chirish, ko‘chirish yoki yozib olishdan oldin so‘raydi. **Allow** ni bosing yoki ayting. To‘lash yoki o‘chirish uchun sichqonchani yoki tugmalarni bosish kerak.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Autopilot**
 
 Ovoz Mac va Windows’da tayyor keladi. U yerda nutqingiz odatda o‘z kompyuteringizda matnga aylanadi. Jonli suhbatda ovozingiz o‘sha AI’ga boradi. **Turn speech into text on this computer** o‘chiq bo‘lsa, ChatGPT ham sizni bevosita eshitadi. Linux’da boshida shunday. Gapirishdan oldin **Settings → Voice** bo‘limiga qarang. Mikrofon o‘chiq bo‘lsa, **Settings → Access** ni oching.
 
 > [!IMPORTANT]
-> Seansni panel yoki tepsidagi **Stop** tugmasi orqali tugating. Global tugmalar ishlasa, <kbd>Esc</kbd> vazifani to‘xtatadi, bir soniya ichida takror bosish panelni yashiradi. Hyprland’da <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> uchun `opensky --stop` buyrug‘ini biriktiring. **Gemini Live va MiniCPM Live sukut paytida ham mikrofon va asosiy ekranni uzatadi.** MiniCPM ma’lumotni shu kompyuterda qayta ishlaydi. **Start listening when Opensky opens** yoqilsa, ishga tushgan zahoti uzatish boshlanadi. Shaxsiy oynalarni yoping va amallarni kuzating. **Stop** bajarilgan amalni ortga qaytarmaydi.
+> Seansni panel yoki tepsidagi **Stop** tugmasi orqali tugating. Global tugmalar ishlasa, <kbd>Esc</kbd> vazifani to‘xtatadi, bir soniya ichida takror bosish panelni yashiradi. Hyprland’da <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> uchun `autopilot --stop` buyrug‘ini biriktiring. **Gemini Live va MiniCPM Live sukut paytida ham mikrofon va asosiy ekranni uzatadi.** MiniCPM ma’lumotni shu kompyuterda qayta ishlaydi. **Start listening when Autopilot opens** yoqilsa, ishga tushgan zahoti uzatish boshlanadi. Shaxsiy oynalarni yoping va amallarni kuzating. **Stop** bajarilgan amalni ortga qaytarmaydi.
 
-[Opensky · Security](../../SECURITY.md)
+[Autopilot · Security](../../SECURITY.md)
 
 ### O‘zbek tilida ishlash
 
@@ -71,9 +71,9 @@ Ovoz Mac va Windows’da tayyor keladi. U yerda nutqingiz odatda o‘z kompyuter
 
 ## Interfeys
 
-| **Ask Opensky** | **Settings** |
+| **Ask Autopilot** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Autopilot](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -81,9 +81,9 @@ Ovoz Mac va Windows’da tayyor keladi. U yerda nutqingiz odatda o‘z kompyuter
 
 <a id="compare"></a>
 
-## Opensky va OpenAI Skydive taqqoslanishi
+## Autopilot va OpenAI Skydive taqqoslanishi
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Autopilot | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Yuklab olish | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Ulanish va model tanlash | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -93,9 +93,9 @@ Ovoz Mac va Windows’da tayyor keladi. U yerda nutqingiz odatda o‘z kompyuter
 
 **Internetsiz ovozli buyruq bera olamanmi?** Ha. **Keep it on this Mac** / **this PC** — Bir marta 1.9 GB yuklab olgandan keyin maxfiy va bepul. [Mahalliy ishga tushirish](#local)
 
-**Opensky’dan nima so‘rashim mumkin?** “Mikrofonni o‘chirish tugmasini ko‘rsat.”
+**Autopilot’dan nima so‘rashim mumkin?** “Mikrofonni o‘chirish tugmasini ko‘rsat.”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Autopilot vs. OpenAI Skydive (English)](../../README.md#autopilot-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -129,10 +129,10 @@ Ovoz Mac va Windows’da tayyor keladi. U yerda nutqingiz odatda o‘z kompyuter
 - **Connect your own server** — Linux’da yoki o‘z modelingiz uchun serverni ishga tushiring va manzilini kiriting. Linux’da ovoz uchun Whisper kerak.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone <monstarx-studio-repo-url>
 cd monstarx-studio
-npm run setup:opensky -- whisper
-npm run opensky -- whisper
+npm run setup:autopilot -- whisper
+npm run autopilot -- whisper
 ```
 
 [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · [Whisper](../local.md#add-voice-with-whisper)
@@ -141,9 +141,9 @@ npm run opensky -- whisper
 
 ## Javob tezligi
 
-Ilova qachon ekran tasvirini olishi, nega bir necha model ayni belgilash katagini topolmagani va jonli ovoz hamda video sinovidan nimalarni bilib olganimni yozdim. [Texnik maqola](https://saadkamal.github.io/opensky/inside-opensky/)
+Ilova qachon ekran tasvirini olishi, nega bir necha model ayni belgilash katagini topolmagani va jonli ovoz hamda video sinovidan nimalarni bilib olganimni yozdim. [Texnik maqola](https://techaagney2012-hub.github.io/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/inside-autopilot/)
 
-Skydive ishlayotganda ovoz va ekranni kuzatadi. Butun ish stoli seansi uchun ochiq OpenAI API topmadim. Gemini Live ishlash paytida yangilanishlarni uzatadi, ammo video soniyasiga bir kadr bilan cheklangan. Opensky avval ichki buyruqni tekshiradi va kerak bo‘lsa, ekranni tasvirga oladi.
+Skydive ishlayotganda ovoz va ekranni kuzatadi. Butun ish stoli seansi uchun ochiq OpenAI API topmadim. Gemini Live ishlash paytida yangilanishlarni uzatadi, ammo video soniyasiga bir kadr bilan cheklangan. Autopilot avval ichki buyruqni tekshiradi va kerak bo‘lsa, ekranni tasvirga oladi.
 
 Sinovda sun’iy ish stoli gap o‘rtasida ko‘kdan qizilga o‘tdi. Sakkizta urinishning hammasi qizilni topdi. Gemini 4 Live va Gemini 3.8 Live ulanish medianasi 0,83 va 3,47 soniya, nutq tugashidan birinchi harakat so‘rovigacha 1,31 va 1,16 soniya bo‘ldi. Sun’iy nutq va haqiqiy API ishlatildi, vaqt bosish yoki matn kiritishdan oldin to‘xtatildi.
 
@@ -165,7 +165,7 @@ MiniCPM Live model tayyor bo‘lgan olti sinovda ham yangi rangni topdi, matnli 
 
 ## Xarajat
 
-Opensky bepul. Ichki buyruqlar va mahalliy modellarga API to‘lovi yo‘q. ChatGPT Codex limitini ishlatadi. Jadval AQSH dollarida, soatiga 6 soniyalik 30 buyruq, har buyruqqa bir amal va keyingi javob, har uch buyruqdan keyin yangi seans hisobida. Gemini Live buyruqlari soni bir xil, ulashish vaqti esa farq qiladi.
+Autopilot bepul. Ichki buyruqlar va mahalliy modellarga API to‘lovi yo‘q. ChatGPT Codex limitini ishlatadi. Jadval AQSH dollarida, soatiga 6 soniyalik 30 buyruq, har buyruqqa bir amal va keyingi javob, har uch buyruqdan keyin yangi seans hisobida. Gemini Live buyruqlari soni bir xil, ulashish vaqti esa farq qiladi.
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -190,9 +190,9 @@ Ekran yoki mikrofon uzatilayotgan bo‘lsa, avval **Stop** tugmasini bosing. `op
 
 ## Muammolarni hal qilish
 
-Ovoz Mac va Windows’da tayyor keladi. U yerda nutqingiz odatda o‘z kompyuteringizda matnga aylanadi. Jonli suhbatda ovozingiz o‘sha AI’ga boradi. **Turn speech into text on this computer** o‘chiq bo‘lsa, ChatGPT ham sizni bevosita eshitadi. Linux’da boshida shunday. Gapirishdan oldin **Settings → Voice** bo‘limiga qarang. Mikrofon o‘chiq bo‘lsa, **Settings → Access** ni oching. [GitHub Issues](https://github.com/saadkamal/opensky/issues)
+Ovoz Mac va Windows’da tayyor keladi. U yerda nutqingiz odatda o‘z kompyuteringizda matnga aylanadi. Jonli suhbatda ovozingiz o‘sha AI’ga boradi. **Turn speech into text on this computer** o‘chiq bo‘lsa, ChatGPT ham sizni bevosita eshitadi. Linux’da boshida shunday. Gapirishdan oldin **Settings → Voice** bo‘limiga qarang. Mikrofon o‘chiq bo‘lsa, **Settings → Access** ni oching. [GitHub Issues](https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/issues)
 
-[Linux / Omarchy](../linux.md) · [`opensky.lua`](../../packaging/omarchy/opensky.lua) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`autopilot.lua`](../../packaging/omarchy/autopilot.lua) · [GitHub Issues](https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -203,8 +203,8 @@ Ilova, sinovlar va uch platforma paketlari Codex’dagi [GPT-6.3 Astra](https://
 Node.js 24 va npm ishlating. Linux uchun avval [ish stoli vositalarini](../linux.md) o‘rnating.
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
-cd opensky
+git clone https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT.git
+cd autopilot
 npm ci
 npm start
 ```
@@ -213,6 +213,6 @@ npm start
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/`](../../app/) · [MIT](../../LICENSE)
 
-Opensky mustaqil loyiha va [MIT litsenziyasi](../../LICENSE) asosida ishlatish, o‘zgartirish va fork qilish mumkin. Opensky hisobi yoki xususiy server kerak emas. Tashqi xizmat va modellarning o‘z shartlari bor. [Sinov mualliflari](../../demo/README.md#credits).
+Autopilot mustaqil loyiha va [MIT litsenziyasi](../../LICENSE) asosida ishlatish, o‘zgartirish va fork qilish mumkin. Autopilot hisobi yoki xususiy server kerak emas. Tashqi xizmat va modellarning o‘z shartlari bor. [Sinov mualliflari](../../demo/README.md#credits).
 
-© 2026 Saad Kamal
+© 2026 Aagney

@@ -16,7 +16,7 @@ const windows = process.platform === "win32";
 // A pretend /proc. The command line tool is 90, in the shell 80 that the SSH
 // server 70 started. Chrome is 50, and a terminal window is 60.
 function processes(t, changes = {}) {
-  const proc = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-proc-"));
+  const proc = fs.mkdtempSync(path.join(os.tmpdir(), "autopilot-proc-"));
   t.after(() => fs.rmSync(proc, { recursive: true, force: true }));
   const all = {
     50: ["chrome", 1, 50, 0, ["/dev/null", "socket:[1]"]],

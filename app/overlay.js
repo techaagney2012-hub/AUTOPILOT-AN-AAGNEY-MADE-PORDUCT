@@ -1,4 +1,4 @@
-// Corner shapes follow the system, as in Opensky's other windows.
+// Corner shapes follow the system, as in Autopilot's other windows.
 if (!/Mac/.test(navigator.platform))
   document.documentElement.classList.add("win");
 if (navigator.platform.startsWith("Win"))
@@ -40,7 +40,7 @@ function drawLine(el, x, y, w, h) {
   svg.innerHTML = '<line x2="100%" y2="100%"/>';
   el.append(svg);
 }
-// Opensky's own pointer, the peak of its logo. The tip is the exact place. It
+// Autopilot's own pointer, the peak of its logo. The tip is the exact place. It
 // glides there from where it last was, and dips as it presses.
 let peak;
 function movePointer(step, pixel) {
@@ -49,7 +49,7 @@ function movePointer(step, pixel) {
   if (!peak?.isConnected) {
     peak = document.createElement("div");
     peak.innerHTML =
-      '<svg viewBox="12 20 102 80"><path d="M18 87 65 29q4-5 7 1l37 57-38-24z"/></svg>';
+      '<svg viewBox="12 20 102 80"><path d="M55.0 28.8 C57.5 23.7 68.5 23.7 71.0 28.8 L102.1 90.4 C103.5 93.2 101.2 95.5 98.4 93.9 L82.5 84.2 C80.9 83.3 79.8 81.7 78.9 79.9 L63.0 45.8 L47.1 79.9 C46.2 81.7 45.1 83.3 43.5 84.2 L27.6 93.9 C24.8 95.5 22.5 93.2 23.9 90.4Z"/></svg>';
     peak.className = "pointer";
     document.body.append(peak);
     // The first time, it comes up from a little below.

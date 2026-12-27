@@ -1,7 +1,7 @@
 // Opt-in. Does the private AI on this computer do what somebody asks, or does it
 // only explain how? It sorts these requests first, without a picture. Nothing is
 // clicked, and nothing leaves this computer except the one model download.
-// OPENSKY_LLAMA=<folder of llama-server> OPENSKY_MODELS=<folder> \
+// AUTOPILOT_LLAMA=<folder of llama-server> AUTOPILOT_MODELS=<folder> \
 //   node scripts/check-sorting.js
 const { OnDevice, model } = require("../app/on-device");
 const LocalVision = require("../app/local-vision");
@@ -204,9 +204,9 @@ Quanto costa la spedizione
 };
 
 async function main() {
-  const { OPENSKY_LLAMA: programs, OPENSKY_MODELS: folder } = process.env;
+  const { AUTOPILOT_LLAMA: programs, AUTOPILOT_MODELS: folder } = process.env;
   if (!programs || !folder)
-    throw Error("Set OPENSKY_LLAMA and OPENSKY_MODELS first.");
+    throw Error("Set AUTOPILOT_LLAMA and AUTOPILOT_MODELS first.");
   const device = new OnDevice({ programs, folder });
   const client = new LocalVision(null, {
     provider: "here",

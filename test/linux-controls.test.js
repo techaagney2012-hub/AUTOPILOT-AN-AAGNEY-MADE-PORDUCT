@@ -6,7 +6,7 @@ const { createAdapter } = require("../app/controls/linux");
 const env = {
   DISPLAY: ":test",
   DBUS_SESSION_BUS_ADDRESS: "unix:path=/fake",
-  OPENSKY_CUSTOM_API_KEY: "private",
+  AUTOPILOT_CUSTOM_API_KEY: "private",
 };
 const platform = "linux";
 
@@ -71,7 +71,7 @@ test("Linux isolates the helper, passes labels through stdin and bounds the proc
   assert.equal(call.file, "/usr/bin/python3");
   assert.deepEqual(call.args.slice(0, -1), ["-I", "-B", "-c"]);
   assert.ok(!call.args.join(" ").includes(control.name));
-  assert.equal(call.options.env.OPENSKY_CUSTOM_API_KEY, undefined);
+  assert.equal(call.options.env.AUTOPILOT_CUSTOM_API_KEY, undefined);
   assert.equal(call.options.signal, controller.signal);
   assert.equal(call.options.killSignal, "SIGKILL");
   assert.ok(call.options.timeout <= 1000);
@@ -176,7 +176,7 @@ def invoke(owner, path, interface, method, signature, args, timeout):
             return ref({'/text':'/button', '/link':'/panel', '/overlay':'/panel', '/panel':'/win'}[path])
         assert args[1] == 'Name'
         if path.startswith('/cell'): return 'Save' if path in ('/cell0', '/cell64') else 'Other'
-        return {'/app':'Opensky' if scene == 'self' else 'Demo', '/link':'Help',
+        return {'/app':'Autopilot' if scene == 'self' else 'Demo', '/link':'Help',
                 '/sensitive':'sk-private', '/button':'Send' if scene == 'renamed' else 'Save'}[path]
     if method == 'GetAccessibleAtPoint' and scene.startswith('gtk4'):
         # It answers with what's innermost, such as the text on a button.

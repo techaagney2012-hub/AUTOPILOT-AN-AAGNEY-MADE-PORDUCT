@@ -435,12 +435,12 @@ test("Windows bounds unresponsive helpers and doesn't take silence for a no", as
 test("reading Windows buttons starts one ready-made program", () => {
   const at = (root) => helperPath("x64", root + "\\app\\controls");
   assert.equal(
-    at("C:\\Programs\\Opensky\\resources\\app.asar"),
-    "C:\\Programs\\Opensky\\resources\\controls\\opensky-controls.exe",
+    at("C:\\Programs\\Autopilot\\resources\\app.asar"),
+    "C:\\Programs\\Autopilot\\resources\\controls\\autopilot-controls.exe",
   );
   assert.equal(
-    at("C:\\code\\opensky"),
-    "C:\\code\\opensky\\vendor\\controls\\win-x64\\opensky-controls.exe",
+    at("C:\\code\\autopilot"),
+    "C:\\code\\autopilot\\vendor\\controls\\win-x64\\autopilot-controls.exe",
   );
   const code = fs.readFileSync(require.resolve("../app/controls/windows"));
   assert.doesNotMatch(String(code), /powershell|Add-Type|csc\.exe/i);
@@ -471,10 +471,10 @@ test(
   "the Windows helper refuses impossible places",
   { skip: process.platform !== "win32" },
   (t) => {
-    const folder = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-helper-"));
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), "autopilot-helper-"));
     t.after(() => fs.rmSync(folder, { recursive: true, force: true }));
     const at = (name) => path.join(folder, name);
-    fs.copyFileSync(helper, at("opensky-controls.exe"));
+    fs.copyFileSync(helper, at("autopilot-controls.exe"));
     fs.writeFileSync(
       at("check.cs"),
       // Also where Windows writes a comma in numbers, as in Brazil or Germany.
@@ -506,7 +506,7 @@ static class Check {
       [
         "/nologo",
         "/out:" + at("check.exe"),
-        "/reference:" + at("opensky-controls.exe"),
+        "/reference:" + at("autopilot-controls.exe"),
         "/reference:" + path.join(net, "WPF/WindowsBase.dll"),
         "/reference:" + path.join(net, "System.Web.Extensions.dll"),
         at("check.cs"),

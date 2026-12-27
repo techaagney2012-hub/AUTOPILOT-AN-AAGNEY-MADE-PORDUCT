@@ -132,10 +132,10 @@ function normalizeShortcut(value) {
 }
 
 // Workflows also accept these prefixes but their values are case-sensitive.
-// Whisper can write the greeting as a sentence, such as “Hey Opensky. Scroll down.”
+// Whisper can write the greeting as a sentence, such as “Hey Autopilot. Scroll down.”
 function withoutCommandPrefix(input) {
   return input
-    .replace(/^(?:hey,?\s+)?open\s*sky[,.!]?\s+/i, "")
+    .replace(/^(?:hey,?\s+)?auto\s*pilot[,.!]?\s+/i, "")
     .replace(/^(?:please,?\s+)?(?:can|could)\s+you\s+/i, "")
     .replace(/^please,?\s+/i, "");
 }
@@ -355,7 +355,7 @@ const tool = {
               // request. ChatGPT took a cookie notice for terms. Measure both
               // before changing this.
               description:
-                "What this step itself causes. Go by what the user asked for and what the screen says, not only by the name of the button. none: nothing from this list, such as opening, playing, choosing or typing. pay: spends money, such as buying, booking, ordering or subscribing. delete: removes anything. send: sends, posts, publishes or shares. move: moves or renames files. run: runs a command or a script. agree: accepts terms, installs something or gives access. Accepting cookies is none, not agree. Opensky asks the person first, except for none.",
+                "What this step itself causes. Go by what the user asked for and what the screen says, not only by the name of the button. none: nothing from this list, such as opening, playing, choosing or typing. pay: spends money, such as buying, booking, ordering or subscribing. delete: removes anything. send: sends, posts, publishes or shares. move: moves or renames files. run: runs a command or a script. agree: accepts terms, installs something or gives access. Accepting cookies is none, not agree. Autopilot asks the person first, except for none.",
             },
           },
         },
@@ -569,7 +569,7 @@ function nextLook(steps) {
   });
   return end < 0 ? steps.length : end;
 }
-// Only model tool calls must declare an effect. Opensky's own commands
+// Only model tool calls must declare an effect. Autopilot's own commands
 // are checked locally without a model supplying their consequences.
 function validateModel(steps) {
   validate(steps);

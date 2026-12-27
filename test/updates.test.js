@@ -10,7 +10,9 @@ const { translate } = require("../app/i18n");
 const release = (version, ...names) => ({
   tag_name: "v" + version,
   assets: names.map((name) => ({
-    name: name.startsWith("latest") ? name : "Opensky-" + version + "-" + name,
+    name: name.startsWith("latest")
+      ? name
+      : "Autopilot-" + version + "-" + name,
     state: "uploaded",
   })),
 });
@@ -19,7 +21,7 @@ const manifest = {
   version: "0.10.1",
   files: [
     {
-      url: "Opensky-0.10.1-mac-arm64.zip",
+      url: "Autopilot-0.10.1-mac-arm64.zip",
       sha512: Buffer.alloc(64).toString("base64"),
     },
   ],
@@ -74,6 +76,7 @@ test("manifest must match the selected version, filename and SHA-512 format", ()
     assert.throws(() => verifyManifest({ ...manifest, ...bad }, target));
 });
 function fixture(answers, overrides = {}) {
+  const { useCatalog = true, ...options } = overrides;
   const events = [];
   const engine = {
     on() {},
@@ -91,12 +94,8 @@ function fixture(answers, overrides = {}) {
     app: { getVersion: () => "0.6.2", isPackaged: true },
     platform: "darwin",
     arch: "arm64",
-    request: async (url) => {
-      assert.match(
-        url,
-        /^https:\/\/api.github.com\/repos\/saadkamal\/opensky\/releases\?/,
-      );
-      return Response.json([mac]);
+    request: async () => {
+      assert.fail("Unexpected request while repository is unconfigured");
     },
     ask: async ({ action }) => {
       events.push(action || "OK");
@@ -106,10 +105,34 @@ function fixture(answers, overrides = {}) {
     busy: () => false,
     installs: () => true,
     beforeRestart: () => events.push("stop"),
-    ...overrides,
+    ...options,
   });
+  if (useCatalog)
+    client.latest = async () =>
+      findUpdate([mac], client.current, client.platform, client.arch);
   return { client, events, engine };
 }
+test("with no configured repository, update checks stay offline and offer no upstream link", async () => {
+  const prompts = [];
+  const opened = [];
+  const { client } = fixture([true], {
+    useCatalog: false,
+    shell: { openExternal: async (url) => opened.push(url) },
+    ask: async (options) => {
+      prompts.push(options);
+      return true;
+    },
+  });
+  assert.equal(await client.latest(), null);
+  assert.equal(client.page(), undefined);
+  await client.check();
+  await client.failure();
+  assert.deepEqual(opened, []);
+  assert.equal(prompts[0].title, "Autopilot is up to date");
+  assert.equal(prompts[0].action, undefined);
+  assert.equal(prompts[1].title, "Couldn’t complete the update");
+  assert.equal(prompts[1].action, undefined);
+});
 test("download and restart are separate user choices", async () => {
   const { client, events, engine } = fixture([false, true, false, true]);
   await client.check();
@@ -117,11 +140,7 @@ test("download and restart are separate user choices", async () => {
   await client.check();
   assert.equal(engine.autoInstallOnAppQuit, false);
   assert.equal(engine.autoDownload, false);
-  assert.ok(
-    events.includes(
-      "https://github.com/saadkamal/opensky/releases/download/v0.10.1/",
-    ),
-  );
+  assert.ok(events.includes("/download/v0.10.1/"));
   assert.ok(!events.includes("install"));
   await client.check();
   assert.equal(events.filter((e) => e === "download").length, 1);
@@ -142,7 +161,7 @@ test("Chinese update prompts preserve version numbers and the choice to defer", 
     });
     await client.check();
     assert.equal(prompt.action, download);
-    assert.match(prompt.title, /Opensky 0\.10\.1/);
+    assert.match(prompt.title, /Autopilot 0\.10\.1/);
     assert.match(prompt.text, /0\.6\.2/);
     assert.deepEqual(events, []);
   }
@@ -166,10 +185,7 @@ test("a source build only opens the official release page", async () => {
   client.schedule(true);
   assert.equal(client.enabled, false);
   await client.check();
-  assert.equal(
-    target,
-    "https://github.com/saadkamal/opensky/releases/tag/v0.10.1",
-  );
+  assert.equal(target, undefined);
   assert.deepEqual(events, ["View release"]);
 });
 async function daily(answers = [], overrides = {}) {
@@ -183,8 +199,7 @@ async function daily(answers = [], overrides = {}) {
   clearInterval(all.client.timer);
   return { ...all, offers };
 }
-const address =
-  "https://github.com/saadkamal/opensky/releases/download/v0.10.1/";
+const address = "/download/v0.10.1/";
 test("a daily check downloads quietly and then offers a restart", async () => {
   const shown = [];
   const { client, events, engine, offers } = await daily([], {
@@ -213,7 +228,7 @@ test("quitting still installs the update after the timers stop", async () => {
   client.schedule(false);
   assert.equal(engine.autoInstallOnAppQuit, false);
 });
-test("a restart waits until Opensky has nothing to do", async () => {
+test("a restart waits until Autopilot has nothing to do", async () => {
   let busy = true;
   const { client, events } = await daily([true], { busy: () => busy });
   await client.check(false);
@@ -236,10 +251,7 @@ test("a copy that can’t replace itself gets a link and no download", async () 
   await client.restart();
   assert.deepEqual(events, []);
   await client.page();
-  assert.equal(
-    opened,
-    "https://github.com/saadkamal/opensky/releases/tag/v0.10.1",
-  );
+  assert.equal(opened, undefined);
 });
 test("Check now on a packaged copy that can’t install offers only the release page", async () => {
   const opened = [];
@@ -252,9 +264,7 @@ test("Check now on a packaged copy that can’t install offers only the release 
   assert.deepEqual(opened, []);
   await client.check();
   assert.deepEqual(events, ["View release", "View release"]);
-  assert.deepEqual(opened, [
-    "https://github.com/saadkamal/opensky/releases/tag/v0.10.1",
-  ]);
+  assert.deepEqual(opened, []);
   assert.equal(client.ready, undefined);
 });
 test("a daily check that fails says nothing and tries again", async () => {
@@ -285,7 +295,7 @@ test("Check now joins a download that already started", async () => {
   await started.promise;
   shown.length = 0;
   await client.check();
-  assert.deepEqual(shown, [["Getting Opensky 0.10.1", 0]]);
+  assert.deepEqual(shown, [["Getting Autopilot 0.10.1", 0]]);
   file.resolve();
   await check;
   assert.deepEqual(events, [address, "Restart", "stop", "install"]);
@@ -312,8 +322,8 @@ test("Check now preserves progress when joining an in-progress download", async 
   await client.check();
   assert.equal(client.percent, 65);
   assert.deepEqual(shown, [
-    ["Getting Opensky 0.10.1", 0],
-    ["Getting Opensky 0.10.1", 65],
+    ["Getting Autopilot 0.10.1", 0],
+    ["Getting Autopilot 0.10.1", 65],
   ]);
   file.resolve();
   await check;
@@ -343,23 +353,22 @@ test("an update that gets a new file name on Linux says so", async () => {
     if (event === "appimage-filename-updated") renamed = listener;
   };
   await client.check(false);
-  renamed("/apps/Opensky-0.10.1-linux-x64.AppImage");
-  assert.deepEqual(names, ["/apps/Opensky-0.10.1-linux-x64.AppImage"]);
+  renamed("/apps/Autopilot-0.10.1-linux-x64.AppImage");
+  assert.deepEqual(names, ["/apps/Autopilot-0.10.1-linux-x64.AppImage"]);
 });
 test("turning it off during the check stops before the download", async () => {
-  const { client, events, offers } = await daily([], {
-    request: async () => {
-      client.schedule(false);
-      return Response.json([mac]);
-    },
-  });
+  const { client, events, offers } = await daily();
+  client.latest = async () => {
+    client.schedule(false);
+    return findUpdate([mac], client.current, client.platform, client.arch);
+  };
   await client.check(false);
   assert.deepEqual(events, []);
   assert.deepEqual(offers, []);
 });
 test("only an installed copy replaces itself", () => {
   const files = new Set([
-    "/Programs/Opensky/Uninstall Opensky.exe",
+    "/Programs/Autopilot/Uninstall Autopilot.exe",
     "/home/sam/Apps",
   ]);
   const installs = (platform, execPath, env = {}) =>
@@ -370,25 +379,26 @@ test("only an installed copy replaces itself", () => {
       exists: (file) => files.has(file.replaceAll("\\", "/")),
       writable: (folder) => files.has(folder),
     });
-  const app = "Opensky.app/Contents/MacOS/Opensky";
+  const app = "Autopilot.app/Contents/MacOS/Autopilot";
   assert.ok(installs("darwin", "/Applications/" + app));
   // A disk image, or a download macOS runs from a read-only copy.
-  assert.ok(!installs("darwin", "/Volumes/Opensky/" + app));
+  assert.ok(!installs("darwin", "/Volumes/Autopilot/" + app));
   assert.ok(!installs("darwin", "/private/var/x/AppTranslocation/1/d/" + app));
-  assert.ok(installs("win32", "/Programs/Opensky/Opensky.exe"));
-  assert.ok(!installs("win32", "/Downloads/Opensky/Opensky.exe"));
+  assert.ok(installs("win32", "/Programs/Autopilot/Autopilot.exe"));
+  assert.ok(!installs("win32", "/Downloads/Autopilot/Autopilot.exe"));
   const image = (folder) =>
-    installs("linux", "/tmp/opensky", { APPIMAGE: folder + "/Opensky" });
+    installs("linux", "/tmp/autopilot", { APPIMAGE: folder + "/Autopilot" });
   assert.ok(image("/home/sam/Apps"));
   assert.ok(!image("/opt"));
-  assert.ok(!installs("linux", "/opt/opensky/opensky"));
+  assert.ok(!installs("linux", "/opt/autopilot/autopilot"));
 });
 
-test("GitHub hears nothing until Opensky has said it checks", async (t) => {
+test("GitHub hears nothing until Autopilot has said it checks", async (t) => {
   t.mock.timers.enable({ apis: ["setTimeout", "setInterval"] });
   const asked = (choice, packaged = true) => {
     let requests = 0;
     const { client } = fixture([], {
+      useCatalog: false,
       app: { getVersion: () => "0.8.0", isPackaged: packaged },
       request: async () => {
         requests++;
@@ -401,13 +411,13 @@ test("GitHub hears nothing until Opensky has said it checks", async (t) => {
       count: () => requests,
     };
   };
-  // A missing value is someone who was never told. It starts the same way
-  // from a click and at login, so neither may send anything.
+  // A missing value is someone who was never told, and repository is empty so
+  // no request is ever sent even when enabled.
   for (const [choice, first, tell] of [
     [undefined, 0, true],
     ["true", 0, true],
     [false, 0, false],
-    [true, 1, false],
+    [true, 0, false],
   ]) {
     const { client, start, count } = asked(choice);
     start();
@@ -486,7 +496,7 @@ test("download progress ignores non-finite percentages and clamps valid ones", a
   });
   await client.check();
   // Once when the download starts, then for every valid number.
-  const text = "Getting Opensky 0.10.1";
+  const text = "Getting Autopilot 0.10.1";
   assert.deepEqual(progress, [
     [text, 0],
     [text, 0],
@@ -514,7 +524,8 @@ test("an updater error while the restart prompt is open invalidates its confirma
   await restart;
 
   assert.equal(client.ready, null);
-  assert.ok(events.includes("View releases"));
+  assert.ok(events.includes("OK"));
+  assert.ok(!events.includes("View releases"));
   assert.ok(!events.includes("stop"));
   assert.ok(!events.includes("install"));
 });

@@ -177,10 +177,10 @@ test("Hyprland returns the keyboard to one window and leaves the mouse where it 
   await driver.steady();
   await driver.quiet(signal);
   const [steady, quiet] = calls.splice(0);
-  // Only Opensky's own windows, never one that a browser gave this title.
+  // Only Autopilot's own windows, never one that a browser gave this title.
   for (const [command, script] of [steady, quiet]) {
     assert.equal(command, "eval");
-    assert.match(script, /title = "\^Opensky\$", xwayland = true/);
+    assert.match(script, /title = "\^Autopilot\$", xwayland = true/);
     assert.equal(script.match(/match =/g).length, 1);
   }
   assert.match(quiet[1], /set_enabled\(true\)[^]+set_enabled\(false\)/);
@@ -409,7 +409,7 @@ test("Hyprland rechecks the native target after a slow final guard", async () =>
 // Put harmless stand-ins on an otherwise empty PATH and in empty folders for
 // Flatpak, so no real app opens.
 async function opened(t, name, installed, env, mode = 0o755) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-apps-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "autopilot-apps-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   for (const bin of installed) {
     const file = path.join(dir, bin);

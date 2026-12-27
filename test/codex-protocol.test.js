@@ -9,7 +9,7 @@ const os = require("node:os");
 const path = require("node:path");
 
 function withFakeCodex(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-codex-proto-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "autopilot-codex-proto-"));
   const cli = path.join(
     dir,
     process.platform === "win32" ? "codex.exe" : "codex",
@@ -72,7 +72,7 @@ test("an old Codex is recognized by its own answer", async (t) => {
   ]) {
     const { server, child } = withFakeCodex(t);
     const open = server.open();
-    const userAgent = `opensky/${version} (Mac OS 26.7.3; arm64) unknown (opensky; 0.9.14)`;
+    const userAgent = `autopilot/${version} (Mac OS 26.7.3; arm64) unknown (autopilot; 0.9.14)`;
     child.stdout.write(JSON.stringify({ id: 1, result: { userAgent } }) + "\n");
     await open;
     assert.equal(server.outdated, old, version);
@@ -80,11 +80,11 @@ test("an old Codex is recognized by its own answer", async (t) => {
   }
 });
 
-test("Opensky's own Codex is new enough for the models it suggests", async (t) => {
+test("Autopilot's own Codex is new enough for the models it suggests", async (t) => {
   const { version } = require("../app/connector");
   const { server, child } = withFakeCodex(t);
   const open = server.open();
-  const userAgent = `opensky/${version} (Windows 11)`;
+  const userAgent = `autopilot/${version} (Windows 11)`;
   child.stdout.write(JSON.stringify({ id: 1, result: { userAgent } }) + "\n");
   await open;
   assert.equal(server.outdated, false);
@@ -94,8 +94,8 @@ test("Opensky's own Codex is new enough for the models it suggests", async (t) =
 test("setup can tell a working, an old and a broken Codex apart", async (t) => {
   const { inspect, current } = withFakeCodex(t);
   for (const [answer, expected] of [
-    ["opensky/0.178.0 (Ubuntu)", { works: true, outdated: false }],
-    ["opensky/0.138.0 (Ubuntu)", { works: true, outdated: true }],
+    ["autopilot/0.178.0 (Ubuntu)", { works: true, outdated: false }],
+    ["autopilot/0.138.0 (Ubuntu)", { works: true, outdated: true }],
     // One that doesn't say stays in use.
     [undefined, { works: true, outdated: false }],
   ]) {

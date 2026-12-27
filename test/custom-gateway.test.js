@@ -100,13 +100,13 @@ test("a gateway change clears saved credentials and auto-listening, even on the 
 
 test("a custom environment key only works with its matching API root", () => {
   const env = {
-    OPENSKY_CUSTOM_API_KEY: "only-for-team",
-    OPENSKY_CUSTOM_BASE_URL: root + "/",
+    AUTOPILOT_CUSTOM_API_KEY: "only-for-team",
+    AUTOPILOT_CUSTOM_BASE_URL: root + "/",
     OPENAI_API_KEY: "other-provider",
   };
   const config = save({}, {}, env);
   assert.equal(key(config, env), "only-for-team");
-  assert.equal(credentials(config, env).custom.env, "OPENSKY_CUSTOM_API_KEY");
+  assert.equal(credentials(config, env).custom.env, "AUTOPILOT_CUSTOM_API_KEY");
   assert(!JSON.stringify(credentials(config, env)).includes("only-for-team"));
   // Entering a key for this address is a choice too.
   assert.equal(key(save(config, { key: "override" }, env), env), "override");
@@ -124,7 +124,7 @@ test("a custom environment key only works with its matching API root", () => {
     "invalid",
     "http://gateway.example.com/team/v1",
   ])
-    assert.equal(key(config, { ...env, OPENSKY_CUSTOM_BASE_URL: base }), "");
+    assert.equal(key(config, { ...env, AUTOPILOT_CUSTOM_BASE_URL: base }), "");
 });
 
 test("a local gateway gets the transcript, tools and updated image, and cannot redirect the request", async (t) => {

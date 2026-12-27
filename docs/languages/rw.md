@@ -1,20 +1,20 @@
 [← Indimi](README.md) · Ikinyarwanda · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://techaagney2012-hub.github.io/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/"><img src="../social.png" width="600" alt="Autopilot"></a>
 </p>
 
-# Opensky — Porogaramu ifite kode ifunguye irusha izindi gusimbura OpenAI Skydive
+# Autopilot — Porogaramu ifite kode ifunguye irusha izindi gusimbura OpenAI Skydive
 
-**Opensky ni umufasha wa AI w’ubuntu kuri macOS, Windows na Linux.** Ukoresheje ijwi cyangwa inyandiko, musabe gufungura porogaramu, gukanda kuri buto no kwandika mu madirishya atandukanye. Koresha [ChatGPT](#connections) unyuze kuri Codex cyangwa uhitemo [Gemini Live](#connections). Ukoresheje [Ollama](#local) na [Whisper](#local) ushobora gukora udafite interineti.
+**Autopilot ni umufasha wa AI w’ubuntu kuri macOS, Windows na Linux.** Ukoresheje ijwi cyangwa inyandiko, musabe gufungura porogaramu, gukanda kuri buto no kwandika mu madirishya atandukanye. Koresha [ChatGPT](#connections) unyuze kuri Codex cyangwa uhitemo [Gemini Live](#connections). Ukoresheje [Ollama](#local) na [Whisper](#local) ushobora gukora udafite interineti.
 
-**[Kumanura](#download)** · [Kugura ukoresheje ijwi · 33 s](https://saadkamal.github.io/opensky/#demo) · [Gutangiza](#quick-start) · [Itandukaniro rya Opensky na OpenAI Skydive](#compare)
+**[Kumanura](#download)** · [Kugura ukoresheje ijwi · 33 s](https://techaagney2012-hub.github.io/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/#demo) · [Gutangiza](#quick-start) · [Itandukaniro rya Autopilot na OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Kugura ukoresheje ijwi · 33 s"></a>
+  <a href="https://techaagney2012-hub.github.io/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/#demo"><img src="../demo/autopilot.gif" width="640" alt="Kugura ukoresheje ijwi · 33 s"></a>
 </p>
 
-**“Wanyereka ibyo abaguzi bavuze?”** Opensky ibona ko igitekerezo cyonyine kiri ku rupapuro rwa kamera y’iroza kivuga kuri kamera y’umweru.
+**“Wanyereka ibyo abaguzi bavuze?”** Autopilot ibona ko igitekerezo cyonyine kiri ku rupapuro rwa kamera y’iroza kivuga kuri kamera y’umweru.
 
 [Amabwiriza ya mudasobwa](#commands) · [Guhitamo ihuriro](#connections) · [Moderi zikora kuri mudasobwa](#local) · [Umuvuduko w’igisubizo](#latency) · [Ibiciro](#costs) · [Kubaka ukoresheje kode](#build-from-source)
 
@@ -22,29 +22,29 @@
 
 ## Kumanura
 
-[Opensky 0.9.18](https://github.com/saadkamal/opensky/releases/tag/v0.9.18) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.18/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Autopilot 0.9.18](https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/releases/tag/v0.9.18) · [SHA-256](https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/releases/download/v0.9.18/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Sisitemu | Kumanura | Gushyiramo |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.9.18 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.9.18/Opensky-0.9.18-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.18/Opensky-0.9.18-mac-arm64.zip) | Fungura DMG ukurure Opensky uyishyire muri **Applications**. |
-| Windows · x64 · 0.9.18 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.9.18/Opensky-0.9.18-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.18/Opensky-0.9.18-win-x64.zip) | Koresha `Setup.exe`. Kuri ZIP, pakurura ububiko bwose ukore `Opensky.exe`. |
-| Linux · x64 · 0.9.18 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.9.18/Opensky-0.9.18-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.9.18/Opensky-0.9.18-linux-x64.tar.gz) | Shyiramo [ibikoresho bya mudasobwa](../linux.md), upakurure dosiye ukore `./opensky`. Gutangira AppImage (`chmod +x Opensky-0.9.18-linux-x64.AppImage && ./Opensky-0.9.18-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.9.18 | [**DMG**](https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/releases/download/v0.9.18/Autopilot-0.9.18-mac-arm64.dmg) · [ZIP](https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/releases/download/v0.9.18/Autopilot-0.9.18-mac-arm64.zip) | Fungura DMG ukurure Autopilot uyishyire muri **Applications**. |
+| Windows · x64 · 0.9.18 | [**EXE**](https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/releases/download/v0.9.18/Autopilot-0.9.18-win-x64-Setup.exe) · [ZIP](https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/releases/download/v0.9.18/Autopilot-0.9.18-win-x64.zip) | Koresha `Setup.exe`. Kuri ZIP, pakurura ububiko bwose ukore `Autopilot.exe`. |
+| Linux · x64 · 0.9.18 | [**AppImage**](https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/releases/download/v0.9.18/Autopilot-0.9.18-linux-x64.AppImage) · [**tar.gz**](https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/releases/download/v0.9.18/Autopilot-0.9.18-linux-x64.tar.gz) | Shyiramo [ibikoresho bya mudasobwa](../linux.md), upakurure dosiye ukore `./autopilot`. Gutangira AppImage (`chmod +x Autopilot-0.9.18-linux-x64.AppImage && ./Autopilot-0.9.18-linux-x64.AppImage`). |
 
 Amadosiye ya Mac na Windows yashyizweho umukono wa mudasobwa. Apple yemeje porogaramu ya Mac n’ishusho ya disiki. X11 ikoresha `xdotool`. Kuri Omarchy kurikiza amabwiriza ya Hyprland kugira ngo umurongo ugume hejuru kandi ushyireho amahinanzira. Hyprland ikenera ekara imwe ikora.
 
 [GNOME / Wayland](../linux.md#gnome-on-wayland)
 
-Shakira amavugurura muri tray cyangwa muri **Settings → More → Updates**. Opensky ikura verisiyo nshya kuri GitHub rimwe ku munsi, ikazishyiramo iyo uyifunze. Vugurura `tar.gz` wowe ubwawe.
+Shakira amavugurura muri tray cyangwa muri **Settings → More → Updates**. Autopilot ikura verisiyo nshya kuri GitHub rimwe ku munsi, ikazishyiramo iyo uyifunze. Vugurura `tar.gz` wowe ubwawe.
 
 <a id="quick-start"></a>
 
 ## Gutangiza
 
-1. Fungura Opensky ukurikize igenamiterere. Igerageza mikoro yawe, igufasha guhitamo AI, kandi isaba uburenganzira ikeneye.
+1. Fungura Autopilot ukurikize igenamiterere. Igerageza mikoro yawe, igufasha guhitamo AI, kandi isaba uburenganzira ikeneye.
 2. Nta konti ufite? Hitamo **Decide later** urangize igenamiterere. Hanyuma wandike `label Muraho` mu murongo ukande <kbd>Enter</kbd>. Akarango kagaragara akanya gato. [`open downloads`](../commands.md) ifungura ububiko bwa Downloads.
-3. Opensky ibaza mbere yo kohereza, kugura, gusiba, kwimura cyangwa gufata amashusho y’ikintu. Kanda cyangwa uvuge **Allow**. Kwishyura cyangwa gusiba bisaba gukanda n’imbeba cyangwa ku mfunguzo.
+3. Autopilot ibaza mbere yo kohereza, kugura, gusiba, kwimura cyangwa gufata amashusho y’ikintu. Kanda cyangwa uvuge **Allow**. Kwishyura cyangwa gusiba bisaba gukanda n’imbeba cyangwa ku mfunguzo.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Autopilot**
 
 Ijwi ririmo kuri Mac na Windows. Aho, ibyo uvuga bisanzwe bihinduka inyandiko kuri mudasobwa yawe. Mu kiganiro cy’ako kanya, ijwi ryawe rijya kuri iyo AI. ChatGPT na yo irakumva mu buryo butaziguye iyo **Turn speech into text on this computer** izimije, nk’uko biba bimeze mu ntangiriro kuri Linux. Reba **Settings → Voice** mbere yo kuvuga. Niba mikoro izimije, fungura **Settings → Access**.
 
@@ -71,25 +71,25 @@ Fungura **Settings → Voice → Language**. Koresha **Automatic** guhindura ind
 
 [**`open downloads` · `next tab` · `zoom in` · `a little more`**](../commands.md)
 
-Kanda **Stop** ku murongo cyangwa mu gace ka sisitemu kugira ngo urangize gusangira mbere yo kwandika. <kbd>Esc</kbd> ihagarika umurimo niba ihinanzira rikora. Kuyikanda bwa kabiri mu isegonda bihisha umurongo. Kuri Hyprland koresha [Super + Alt + Esc](../../packaging/omarchy/opensky.lua) cyangwa `opensky --stop`. Igikorwa cyabaye kigumaho.
+Kanda **Stop** ku murongo cyangwa mu gace ka sisitemu kugira ngo urangize gusangira mbere yo kwandika. <kbd>Esc</kbd> ihagarika umurimo niba ihinanzira rikora. Kuyikanda bwa kabiri mu isegonda bihisha umurongo. Kuri Hyprland koresha [Super + Alt + Esc](../../packaging/omarchy/autopilot.lua) cyangwa `autopilot --stop`. Igikorwa cyabaye kigumaho.
 
 ## Kugura ukoresheje ijwi
 
-Muri videwo Opensky yabonye Instax Mini 13 y’iroza kuri JB Hi-Fi, ifungura ibitekerezo by’abaguzi, ishyira kamera mu gatebo ibisabwe. Linux hamwe na GPT-6.3 Astra muri **Fast** byafashe amasegonda 73. Ibihe byo gutegereza byagabanyijwe, hongerwamo ijwi n’umuziki.
+Muri videwo Autopilot yabonye Instax Mini 13 y’iroza kuri JB Hi-Fi, ifungura ibitekerezo by’abaguzi, ishyira kamera mu gatebo ibisabwe. Linux hamwe na GPT-6.3 Astra muri **Fast** byafashe amasegonda 73. Ibihe byo gutegereza byagabanyijwe, hongerwamo ijwi n’umuziki.
 
-[![Kugura ukoresheje ijwi · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Kugura ukoresheje ijwi · 33 s](../demo/shopping-preview.jpg)](https://techaagney2012-hub.github.io/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/#demo)
 
-[**Kugura ukoresheje ijwi · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
+[**Kugura ukoresheje ijwi · 33 s**](https://techaagney2012-hub.github.io/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/#demo) · [MP4](https://techaagney2012-hub.github.io/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → ishusho nshya y’inyuma ya mudasobwa](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → ishusho nshya y’inyuma ya mudasobwa](../demo/stargazing-preview.jpg)](https://techaagney2012-hub.github.io/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/#stargazing)
 
-[**3:40 · 2048 → LibreOffice → Excalidraw → ishusho nshya y’inyuma ya mudasobwa**](https://saadkamal.github.io/opensky/#stargazing)
+[**3:40 · 2048 → LibreOffice → Excalidraw → ishusho nshya y’inyuma ya mudasobwa**](https://techaagney2012-hub.github.io/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/#stargazing)
 
-### Amadirishya ya Opensky
+### Amadirishya ya Autopilot
 
-| **Ask Opensky** | **Settings** |
+| **Ask Autopilot** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Autopilot](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -97,9 +97,9 @@ Muri videwo Opensky yabonye Instax Mini 13 y’iroza kuri JB Hi-Fi, ifungura ibi
 
 <a id="compare"></a>
 
-## Itandukaniro rya Opensky na OpenAI Skydive
+## Itandukaniro rya Autopilot na OpenAI Skydive
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Autopilot | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Kumanura | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Guhitamo ihuriro | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -109,9 +109,9 @@ Muri videwo Opensky yabonye Instax Mini 13 y’iroza kuri JB Hi-Fi, ifungura ibi
 
 **Nshobora gukoresha ijwi nta interineti?** Yego. **Keep it on this Mac** / **this PC** — Ni ibanga kandi ni ubuntu nyuma yo gukurura 1.9 GB inshuro imwe. [Moderi zikora kuri mudasobwa](#local)
 
-**Ni iki nasaba Opensky?** “Nyereka buto yo kuzimya mikoro.”
+**Ni iki nasaba Autopilot?** “Nyereka buto yo kuzimya mikoro.”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Autopilot vs. OpenAI Skydive (English)](../../README.md#autopilot-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -145,17 +145,17 @@ Muri videwo Opensky yabonye Instax Mini 13 y’iroza kuri JB Hi-Fi, ifungura ibi
 - **Connect your own server** — Kuri Linux, cyangwa kuri moderi yawe bwite, tangiza seriveri wandike aderesi yayo. Ijwi kuri Linux rikenera Whisper.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone <monstarx-studio-repo-url>
 cd monstarx-studio
-npm run setup:opensky -- whisper
-npm run opensky -- whisper
+npm run setup:autopilot -- whisper
+npm run autopilot -- whisper
 ```
 
 [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · [Whisper](../local.md#add-voice-with-whisper)
 
 ## Ibanga
 
-Gemini Live na MiniCPM Live bisangira mikoro na ekara nkuru n’iyo ucecetse. MiniCPM ikorera kuri mudasobwa, ikaba yasiga amadosiye y’igihe gito iramutse ihagaze gitunguranye. **Start listening when Opensky opens** itangira gusangira porogaramu ifunguwe. Funga amadirishya y’ibanga kandi ukurikirane ibikorwa. Moderi ishobora kwibeshya kuri buto cyangwa gufata amagambo yo ku rupapuro nk’amabwiriza.
+Gemini Live na MiniCPM Live bisangira mikoro na ekara nkuru n’iyo ucecetse. MiniCPM ikorera kuri mudasobwa, ikaba yasiga amadosiye y’igihe gito iramutse ihagaze gitunguranye. **Start listening when Autopilot opens** itangira gusangira porogaramu ifunguwe. Funga amadirishya y’ibanga kandi ukurikirane ibikorwa. Moderi ishobora kwibeshya kuri buto cyangwa gufata amagambo yo ku rupapuro nk’amabwiriza.
 
 [SECURITY.md](../../SECURITY.md) · [Linux / Omarchy](../linux.md)
 
@@ -175,13 +175,13 @@ Kuri M3 Max ya 48 GB, Whisper yiteguye yasabye kumanura ekara nyuma ya 369 ms uh
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[Opensky](https://saadkamal.github.io/opensky/inside-opensky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[Autopilot](https://techaagney2012-hub.github.io/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/inside-autopilot/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## Ibiciro
 
-Opensky ni ubuntu. Amabwiriza na moderi bya mudasobwa nta kiguzi cya API. ChatGPT ikoresha umugabane wa Codex. Ikigereranyo cya USD gikoresha amabwiriza 30 y’amasegonda atandatu mu isaha, igikorwa no gukurikirana kuri buri bwiriza, n’isomo rishya nyuma y’amabwiriza atatu. Imirongo ya Gemini Live itandukaniye ku gihe cyo gusangira.
+Autopilot ni ubuntu. Amabwiriza na moderi bya mudasobwa nta kiguzi cya API. ChatGPT ikoresha umugabane wa Codex. Ikigereranyo cya USD gikoresha amabwiriza 30 y’amasegonda atandatu mu isaha, igikorwa no gukurikirana kuri buri bwiriza, n’isomo rishya nyuma y’amabwiriza atatu. Imirongo ya Gemini Live itandukaniye ku gihe cyo gusangira.
 
 | Ihuriro | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -196,7 +196,7 @@ Opensky ni ubuntu. Amabwiriza na moderi bya mudasobwa nta kiguzi cya API. ChatGP
 
 ## Gukemura ibibazo
 
-Ijwi ririmo kuri Mac na Windows. Aho, ibyo uvuga bisanzwe bihinduka inyandiko kuri mudasobwa yawe. Mu kiganiro cy’ako kanya, ijwi ryawe rijya kuri iyo AI. ChatGPT na yo irakumva mu buryo butaziguye iyo **Turn speech into text on this computer** izimije, nk’uko biba bimeze mu ntangiriro kuri Linux. Reba **Settings → Voice** mbere yo kuvuga. Niba mikoro izimije, fungura **Settings → Access**. [GitHub Issues](https://github.com/saadkamal/opensky/issues)
+Ijwi ririmo kuri Mac na Windows. Aho, ibyo uvuga bisanzwe bihinduka inyandiko kuri mudasobwa yawe. Mu kiganiro cy’ako kanya, ijwi ryawe rijya kuri iyo AI. ChatGPT na yo irakumva mu buryo butaziguye iyo **Turn speech into text on this computer** izimije, nk’uko biba bimeze mu ntangiriro kuri Linux. Reba **Settings → Voice** mbere yo kuvuga. Niba mikoro izimije, fungura **Settings → Access**. [GitHub Issues](https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/issues)
 
 <a id="build-from-source"></a>
 
@@ -207,8 +207,8 @@ Porogaramu, ibizamini n’amapaki byakozwe muri Codex na [GPT-6.3 Astra](https:/
 Koresha Node.js 24 na npm. Kuri Linux banza ushyiremo [ibikoresho bya mudasobwa](../linux.md).
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
-cd opensky
+git clone https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT.git
+cd autopilot
 npm ci
 npm start
 ```
@@ -217,6 +217,6 @@ Koresha `npm run check` kugenzura kode no gukora ibizamini nta interineti, `npm 
 
 ## Uruhare n’uruhushya
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/techaagney2012-hub/AUTOPILOT-AN-AAGNEY-MADE-PORDUCT/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
-Opensky ni umushinga wigenga ufite uruhushya rwa MIT. Ushobora kuwukoresha, kuwuhindura cyangwa gukora kopi yawe. Nta konti ya Opensky cyangwa seriveri yihariye bisabwa. Serivisi na moderi by’abandi bifite amategeko yabyo. Uburenganzira 2026 Saad Kamal n’abaterankunga ba Opensky.
+Autopilot ni umushinga wigenga ufite uruhushya rwa MIT. Ushobora kuwukoresha, kuwuhindura cyangwa gukora kopi yawe. Nta konti ya Autopilot cyangwa seriveri yihariye bisabwa. Serivisi na moderi by’abandi bifite amategeko yabyo. Uburenganzira 2026 Aagney n’abaterankunga ba Autopilot.

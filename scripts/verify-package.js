@@ -41,7 +41,7 @@ function verifyResources(root, electronPlatformName, cpu, projectDir) {
     join(root, "app.asar"),
     projectDir,
     electronPlatformName === "linux"
-      ? ["assets/icon.png", "packaging/omarchy/opensky.lua"]
+      ? ["assets/icon.png", "packaging/omarchy/autopilot.lua"]
       : [],
   );
   const extra = entries.find(
@@ -122,7 +122,7 @@ function verifyResources(root, electronPlatformName, cpu, projectDir) {
         "Local AI will be slow on Windows for ARM. Run npm run servers:arm64 before a release.",
       );
     for (const [file, machine] of [
-      [join(root, "..", "Opensky.exe"), cpu],
+      [join(root, "..", "Autopilot.exe"), cpu],
       [binding, cpu],
       [join(root, "llama", "llama-server.exe"), cpu],
       ...require("../app/whisper")

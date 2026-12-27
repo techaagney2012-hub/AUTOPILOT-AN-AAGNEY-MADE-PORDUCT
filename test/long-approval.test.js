@@ -69,7 +69,7 @@ function ask(options) {
   const { webContents } = state.panel;
   const event = { sender: webContents, senderFrame: webContents.mainFrame };
   state.tell = (name, ...args) => ipcMain.emit(name, event, ...args);
-  state.tell("opensky:painted", 300);
+  state.tell("autopilot:painted", 300);
   state.after = async (ms) => {
     state.now += ms;
     state.press();
@@ -84,7 +84,7 @@ test("the keys that allow an action turn the pages of a long text first", async 
   assert.equal(await question.after(500), "open");
   assert.equal(await question.after(1500), "open");
   assert.equal(question.pages, 2);
-  question.tell("opensky:read");
+  question.tell("autopilot:read");
   assert.equal(await question.after(1500), true);
   // Each press belongs to the question, not to the app below it.
   assert.equal(question.presses, 3);
@@ -93,7 +93,7 @@ test("the keys that allow an action turn the pages of a long text first", async 
 test("keys that are held down never allow a text that nobody read", async () => {
   const question = ask();
   await question.after(500);
-  question.tell("opensky:read");
+  question.tell("autopilot:read");
   // The first repeat can take a second, and the others follow quickly.
   for (const ms of [990, 33, 33, 500, 33])
     assert.equal(await question.after(ms), "open");
@@ -102,7 +102,7 @@ test("keys that are held down never allow a text that nobody read", async () => 
 
 test("a short text needs only one press", async () => {
   const question = ask();
-  question.tell("opensky:read");
+  question.tell("autopilot:read");
   assert.equal(await question.after(500), true);
   assert.equal(question.pages, 0);
 });

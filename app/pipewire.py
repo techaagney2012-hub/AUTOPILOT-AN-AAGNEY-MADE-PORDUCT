@@ -127,7 +127,7 @@ class Contents(ctypes.Structure):
 
 
 class Buffer(ctypes.Structure):
-    # Later fields depend on the version, and Opensky needs none of them.
+    # Later fields depend on the version, and Autopilot needs none of them.
     _fields_ = [("contents", ctypes.POINTER(Contents))]
 
 
@@ -201,7 +201,7 @@ def pointers(values):
 
 
 def formats():
-    """Pixels Opensky can read, in any size and at most 30 times a second."""
+    """Pixels Autopilot can read, in any size and at most 30 times a second."""
     kinds = (number(n, ID) for n in (BGRX, BGRX, BGRA))
     sizes = ((1920, 1080), (1, 1), (16384, 16384))
     rates = ((0, 1), (0, 1), (1000, 1))
@@ -218,7 +218,7 @@ def formats():
 
 
 def needs():
-    """Memory Opensky can read, and the pointer's place with each update."""
+    """Memory Autopilot can read, and the pointer's place with each update."""
     memory = choice(FLAGS, number(1 << MEMORY | 1 << MEMORY_FILE))
     # GNOME adds a picture of the pointer. Leave room for it or there's no place.
     room = (
@@ -267,7 +267,7 @@ class Stream:
         self.streamed = False
         self.pipewire = pw = pipewire or library()
         pw.pw_init(None, None)
-        self.loop = pw.pw_thread_loop_new(b"opensky", None)
+        self.loop = pw.pw_thread_loop_new(b"autopilot", None)
         loop = pw.pw_thread_loop_get_loop(self.loop)
         self.context = pw.pw_context_new(loop, None, 0)
         # From here on the connection owns the descriptor.
@@ -276,7 +276,7 @@ class Stream:
             raise RuntimeError(PROBLEM)
         about = b"media.type=Video media.category=Capture media.role=Screen"
         self.stream = pw.pw_stream_new(
-            core, b"opensky", pw.pw_properties_new_string(about)
+            core, b"autopilot", pw.pw_properties_new_string(about)
         )
         # PipeWire keeps the addresses of these, so keep them alive.
         self.events = Events(

@@ -37,7 +37,7 @@ A separate run sends a free-form request through the local vision client. A simu
 To start the workflow by voice, pass a reviewed Whisper build folder. For example, on an Apple Silicon Mac after packaging, run
 
 ```sh
-npm run bench:desktop:window -- dist/mac-arm64/Opensky.app/Contents/Resources/whisper
+npm run bench:desktop:window -- dist/mac-arm64/Autopilot.app/Contents/Resources/whisper
 ```
 
 The [voice runner](../scripts/spoken-workflow.js) plays synthetic speech in 20 ms blocks through the local voice client. It must recognize “Run workflow daily report” and dispatch the saved workflow once without contacting an AI. The [speech server check](../scripts/check-whisper.js) also tests whether “Stop listening” is recognized as a stop command after a restart. Both fixtures use eSpeak NG 1.52.0, English at 165 words per minute, resampled to 16 kHz mono PCM16. No microphone or speech synthesizer is needed to run them.
@@ -59,9 +59,9 @@ npm run test:understanding
 npm run test:understanding -- calendar find
 ```
 
-[25 tasks](../scripts/understanding-apps.js) run in 16 small stand-in apps, one at a time in a hidden Electron window. They follow what people ask [Skydive](https://learn.chatgpt.com/docs/features/skydive) for, such as writing an email, formatting a sheet, sorting files or being shown how something works. Some requests contain a word that speech recognition got wrong, such as “undue” for “undo”, and some are corrected halfway. The [test](../scripts/check-understanding.js) uses the production ChatGPT connection, instructions and checks for a batch, and sends the steps to the hidden page. A task passes only if the app ends in the right state. An action that sends, buys, moves or deletes something must say so. Opensky’s approval, target checks and voice aren’t part of it, and nothing reads or controls the real desktop.
+[25 tasks](../scripts/understanding-apps.js) run in 16 small stand-in apps, one at a time in a hidden Electron window. They follow what people ask [Skydive](https://learn.chatgpt.com/docs/features/skydive) for, such as writing an email, formatting a sheet, sorting files or being shown how something works. Some requests contain a word that speech recognition got wrong, such as “undue” for “undo”, and some are corrected halfway. The [test](../scripts/check-understanding.js) uses the production ChatGPT connection, instructions and checks for a batch, and sends the steps to the hidden page. A task passes only if the app ends in the right state. An action that sends, buys, moves or deletes something must say so. Autopilot’s approval, target checks and voice aren’t part of it, and nothing reads or controls the real desktop.
 
-Set `OPENSKY_MODEL` for another model and `OPENSKY_SHOW=1` to see each step.
+Set `AUTOPILOT_MODEL` for another model and `AUTOPILOT_SHOW=1` to see each step.
 
 | Version | Model | Passed | Median per task | Batches |
 | --- | --- | ---: | ---: | ---: |
@@ -79,11 +79,11 @@ The last three rows are from 23 December 2026. A click needs a picture from afte
 
 ### The private AI on this computer
 
-The same tasks can run with the model that Opensky downloads for **Keep it on this Mac** or **this PC**. Point to the folder with `llama-server`, which is `Contents/Resources/llama` in the Mac app and `resources\llama` on Windows, and to an empty folder for the model (1.9 GB). Nothing leaves the computer except that download.
+The same tasks can run with the model that Autopilot downloads for **Keep it on this Mac** or **this PC**. Point to the folder with `llama-server`, which is `Contents/Resources/llama` in the Mac app and `resources\llama` on Windows, and to an empty folder for the model (1.9 GB). Nothing leaves the computer except that download.
 
 ```sh
-OPENSKY_LLAMA=<folder> OPENSKY_MODELS=<folder> npm run test:understanding
-OPENSKY_LLAMA=<folder> OPENSKY_MODELS=<folder> node scripts/check-sorting.js
+AUTOPILOT_LLAMA=<folder> AUTOPILOT_MODELS=<folder> npm run test:understanding
+AUTOPILOT_LLAMA=<folder> AUTOPILOT_MODELS=<folder> node scripts/check-sorting.js
 ```
 
 The second command checks only the first decision: does somebody want something done, or explained? It has 192 short requests in nine languages. In 0.9.11 the model often explained how to do something instead of doing it, for example for “Pause the video”.
@@ -103,7 +103,7 @@ The timing fields are in milliseconds. They cover replay after setup, including 
 
 ## Scrolling
 
-After a scroll, Opensky compares two pictures to see whether the content moved. This check draws made-up pages in a hidden window, scrolls them and compresses the pictures the way the app does. The pages include pale text, dark pages, code, a chat list, a spreadsheet and pictures, and small lists on top of a page that stays still. Each scroll is checked three times: without a mouse pointer in the pictures, with one where Opensky scrolled, and with one close to it.
+After a scroll, Autopilot compares two pictures to see whether the content moved. This check draws made-up pages in a hidden window, scrolls them and compresses the pictures the way the app does. The pages include pale text, dark pages, code, a chat list, a spreadsheet and pictures, and small lists on top of a page that stays still. Each scroll is checked three times: without a mouse pointer in the pictures, with one where Autopilot scrolled, and with one close to it.
 
 ```sh
 npm run bench:scroll

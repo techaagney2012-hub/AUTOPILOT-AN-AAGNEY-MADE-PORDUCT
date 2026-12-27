@@ -11,7 +11,7 @@ const { download } = require("../app/download");
 const { extract } = require("../app/connector");
 
 function folder(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-power-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "autopilot-power-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   return dir;
 }

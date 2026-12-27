@@ -85,7 +85,7 @@ function catalog(data) {
     }
   };
 }
-test("the person's own Codex servers and instructions stay out of Opensky", async () => {
+test("the person's own Codex servers and instructions stay out of Autopilot", async () => {
   const mcp_servers = { notes: { command: "notes" }, "with.dot": {} };
   let asked;
   const { bot } = client(

@@ -19,7 +19,7 @@ process.on("uncaughtException", fail);
 process.on("unhandledRejection", fail);
 if (!isGnomeWayland(process.env))
   fail(Error("Run this in a GNOME session on Wayland."));
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-gnome-"));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "autopilot-gnome-"));
 app.setPath("userData", dir);
 // Without this a new profile opens setup instead of the bar.
 fs.writeFileSync(

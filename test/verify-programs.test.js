@@ -22,7 +22,7 @@ for (const [platform, key, arch] of [
     ...(key === "win" && { controls: [helperFile] }),
   };
   test(`${key} ${arch} packages only the expected speech and model files`, (t) => {
-    const root = fs.mkdtempSync(join(tmpdir(), "opensky-programs-"));
+    const root = fs.mkdtempSync(join(tmpdir(), "autopilot-programs-"));
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
     const check = () => verifyPrograms(root, platform, arch, digest);
     for (const [name, expected] of Object.entries(folders)) {
@@ -73,7 +73,7 @@ for (const [platform, key, arch] of [
 }
 
 test("the Windows package can carry programs for Windows on ARM", (t) => {
-  const root = fs.mkdtempSync(join(tmpdir(), "opensky-programs-"));
+  const root = fs.mkdtempSync(join(tmpdir(), "autopilot-programs-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const put = (folder, file) => {
     fs.mkdirSync(join(root, folder), { recursive: true });
@@ -100,7 +100,7 @@ test("the Windows package can carry programs for Windows on ARM", (t) => {
     /Unexpected file in whisper: whisper-server-arm64\.exe/,
   );
   put("whisper", "whisper-server-compat.exe");
-  put("controls", "opensky-controls-arm64.exe");
+  put("controls", "autopilot-controls-arm64.exe");
   assert.throws(() => check("x64"), /Unexpected file in controls/);
 });
 

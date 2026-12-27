@@ -48,10 +48,10 @@ module.exports = async function checkControls(bar) {
       controller.signal,
       AbortSignal.timeout(10000),
     ]);
-    const painted = once(ipcMain, "opensky:painted", { signal });
+    const painted = once(ipcMain, "autopilot:painted", { signal });
     const press = ({ sender }) =>
       ipcMain.emit(
-        "opensky:review",
+        "autopilot:review",
         { sender, senderFrame: sender.mainFrame },
         true,
       );
@@ -60,7 +60,9 @@ module.exports = async function checkControls(bar) {
     // than that to get to the end of these checks.
     const early =
       allow &&
-      once(ipcMain, "opensky:read", { signal }).then(([event]) => press(event));
+      once(ipcMain, "autopilot:read", { signal }).then(([event]) =>
+        press(event),
+      );
     const visibility = [];
     const created = once(app, "browser-window-created", { signal });
     const approval = approve(
@@ -145,12 +147,12 @@ module.exports = async function checkControls(bar) {
         'document.getElementById("allow").click()',
       );
       ipcMain.emit(
-        "opensky:review",
+        "autopilot:review",
         { sender: bar.webContents, senderFrame: bar.webContents.mainFrame },
         true,
       );
       ipcMain.emit(
-        "opensky:review",
+        "autopilot:review",
         { sender: panel.webContents, senderFrame: bar.webContents.mainFrame },
         true,
       );
